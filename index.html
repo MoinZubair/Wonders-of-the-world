@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven Wonders of the World</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Background Slideshow -->
+<div class="bg bg1"></div>
+<div class="bg bg2"></div>
+<div class="bg bg3"></div>
+<div class="bg bg4"></div>
+<div class="bg bg5"></div>
+<div class="bg bg6"></div>
+<div class="bg bg7"></div>
+
+<!-- Header -->
+<header>
+  <nav class="navbar">
+    <img src="./Images/logo.png" class="logo" alt="Logo">
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="queries.html">Queries</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="sitemap.html">Site Map</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO SLIDER -->
+<div class="hero-slider">
+  <div class="slide active" style="background-image: url('./Images/TajMahal 1.jpg');">
+    <div class="slide-content"><h1>Taj Mahal</h1><p>A timeless monument of love built by Emperor Shah Jahan</p></div>
+  </div>
+  <div class="slide" style="background-image: url('./Images/Colosseum 1.jpg');">
+    <div class="slide-content"><h1>The Colosseum</h1><p>Ancient Rome's grand amphitheater</p></div>
+  </div>
+  <div class="slide" style="background-image: url('./Images/Christ the Redeemer  2.jpg');">
+    <div class="slide-content"><h1>Christ the Redeemer</h1><p>Watching over Rio with open arms of peace</p></div>
+  </div>
+  <div class="slide" style="background-image: url('./Images/Machu Picchu 1.jpg');">
+    <div class="slide-content"><h1>Machu Picchu</h1><p>The lost Inca city hidden in the clouds</p></div>
+  </div>
+  <div class="slide" style="background-image: url('./Images/Petra 2.jpg');">
+    <div class="slide-content"><h1>Petra</h1><p>The rose-red city half as old as time</p></div>
+  </div>
+  <div class="slide" style="background-image: url('./Images/Great wall china 2.jpg');">
+    <div class="slide-content"><h1>Great Wall of China</h1><p>An ancient dragon stretching across mountains</p></div>
+  </div>
+  <div class="slide" style="background-image: url('./Images/Chichén Itzá 1.jpg');">
+    <div class="slide-content"><h1>Chichén Itzá</h1><p>Mayan masterpiece of astronomy and architecture</p></div>
+  </div>
+
+  <div class="prev" onclick="changeSlide(-1)">‹</div>
+  <div class="next" onclick="changeSlide(1)">›</div>
+  <div class="dots">
+    <span class="dot active" onclick="currentSlide(0)"></span>
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+    <span class="dot" onclick="currentSlide(4)"></span>
+    <span class="dot" onclick="currentSlide(5)"></span>
+    <span class="dot" onclick="currentSlide(6)"></span>
+  </div>
+</div>
+
+<!-- Cards Section -->
+<main class="main-content">
+  <h1>Explore the Seven Wonders</h1>
+  <p>Click any wonder below to view in full glory</p>
+
+  <div class="wonders-container">
+    <div class="wonder-item" style="background-image: url('./Images/Great wall china 2.jpg');" onclick="openLightbox('./Images/Great wall china 2.jpg')">
+      <h3>Great Wall of China</h3><p>China • Built over 2,000 years ago</p>
+    </div>
+    <div class="wonder-item" style="background-image: url('./Images/Petra 2.jpg');" onclick="openLightbox('./Images/Petra 2.jpg')">
+      <h3>Petra</h3><p>Jordan • Carved into rose-red cliffs</p>
+    </div>
+    <div class="wonder-item" style="background-image: url('./Images/Christ the Redeemer  2.jpg');" onclick="openLightbox('./Images/Christ the Redeemer  2.jpg')">
+      <h3>Christ the Redeemer</h3><p>Brazil • Icon of peace in Rio</p>
+    </div>
+    <div class="wonder-item" style="background-image: url('./Images/Machu Picchu 1.jpg');" onclick="openLightbox('./Images/Machu Picchu 1.jpg')">
+      <h3>Machu Picchu</h3><p>Peru • Lost city of the Incas</p>
+    </div>
+    <div class="wonder-item" style="background-image: url('./Images/Chichén Itzá 1.jpg');" onclick="openLightbox('./Images/Chichén Itzá 1.jpg')">
+      <h3>Chichén Itzá</h3><p>Mexico • Mayan architectural marvel</p>
+    </div>
+    <div class="wonder-item" style="background-image: url('./Images/Colosseum 1.jpg');" onclick="openLightbox('./Images/Colosseum 1.jpg')">
+      <h3>The Colosseum</h3><p>Italy • Heart of ancient Rome</p>
+    </div>
+    <div class="wonder-item" style="background-image: url('./Images/TajMahal 1.jpg');" onclick="openLightbox('./Images/TajMahal 1.jpg')">
+      <h3>Taj Mahal</h3><p>India • Monument of eternal love</p>
+    </div>
+  </div>
+</main>
+
+<!-- KILLER FOOTER (بالکل وہی جو بقیہ پیجز میں ہے) -->
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <h3>Wonders of the World</h3>
+      <p>Discover the amazing wonders and share your experiences with us.</p>
+    </div>
+    <div class="footer-center">
+      <h4>Contact Us</h4>
+      <p><i class="fas fa-envelope"></i> info@wonders.com</p>
+      <p><i class="fas fa-phone-alt"></i> +92 300 1234567</p>
+      <p><i class="fas fa-globe-asia"></i> Earth, Our Planet</p>
+    </div>
+    <div class="footer-right">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="https://wa.me/923001234567" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Wonders of the World | All Rights Reserved</p>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="close-btn" onclick="closeLightbox()">×</span>
+  <img id="lightbox-img" src="" alt="Wonder">
+</div>
+
+<script>
+// Hero Slider
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+let autoSlide = setInterval(() => changeSlide(1), 6000);
+
+function showSlide(n) {
+  slides.forEach(s => s.classList.remove("active"));
+  dots.forEach(d => d.classList.remove("active"));
+  slideIndex = (n + slides.length) % slides.length;
+  slides[slideIndex].classList.add("active");
+  dots[slideIndex].classList.add("active");
+}
+function changeSlide(n) { showSlide(slideIndex + n); clearInterval(autoSlide); autoSlide = setInterval(() => changeSlide(1), 6000); }
+function currentSlide(n) { showSlide(n); clearInterval(autoSlide); autoSlide = setInterval(() => changeSlide(1), 6000); }
+showSlide(0);
+
+// Lightbox
+function openLightbox(src) {
+  document.getElementById("lightbox").style.display = "flex";
+  document.getElementById("lightbox-img").src = src;
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox() {
+  document.getElementById("lightbox").style.display = "none";
+  document.body.style.overflow = "auto";
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+</script>
+
+</body>
+</html>

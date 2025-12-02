@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History - New Seven Wonders of the World</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", sans-serif;
+  color: #f5f5f5;
+  overflow-x: hidden;
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: url('./Images/Colosseum.jpg') center/cover no-repeat;
+  filter: brightness(0.8);
+  z-index: -1;
+}
+
+.plus-btn {
+  border: none;
+  background: none;
+  color:rgb(221, 92, 45);
+  font-size: 32px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 10px;
+  transition: 0.2s;
+}
+.plus-btn:hover { 
+  transform: scale(1.15); 
+  color: #ff8c50; 
+}
+
+
+header {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  height: 110px;
+  background: rgba(0,0,0,0.75);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 50px;
+  z-index: 10;
+}
+.navbar {
+   display: flex; 
+  align-items: center; 
+  width: 100%; 
+}
+.navbar .logo {
+   height: 200px; 
+   width: auto; 
+  }
+.navbar ul { 
+  list-style: none; 
+  display: flex; 
+  gap: 20px; 
+  margin: 0; 
+  padding: 0; 
+}
+.navbar ul li a {
+  text-decoration: none; 
+  color: #f0f0f0; 
+  font-weight: 600; 
+  font-size: 17px;
+  transition: all 0.3s;
+}
+.navbar ul li a:hover,
+.navbar ul li a.active { 
+  color: rgb(221,92,45); 
+  text-shadow: 0 0 8px rgb(221,92,45); 
+}
+
+.page-wrapper {
+  flex: 1;
+  display: flex;
+  padding-top: 110px;
+}
+.sidebar {
+  width: 260px;
+  background: rgba(0,0,0,0.65);
+  padding: 20px 10px;
+  border-right: 2px solid #444;
+  flex-shrink: 0;
+}
+.sidebar h5 { 
+  color: rgb(221,92,45); 
+  margin-bottom: 1rem; 
+  font-weight: 700; 
+}
+.sidebar ul { 
+  list-style: 
+  none; padding: 0; 
+}
+.sidebar ul li { 
+  margin-bottom: 8px; 
+}
+.sidebar a { 
+  color: white; 
+  text-decoration: none; 
+}
+.sidebar a:hover, 
+.sidebar a.active { 
+  color: rgb(221,92,45) !important; 
+  text-shadow: 0 0 8px rgb(221,92,45); 
+}
+
+
+.main-content {
+  flex: 1;
+  padding: 30px;
+  background: rgba(0,0,0,0.55);
+  overflow-y: auto;
+}
+.main-content h1, .main-content h2 { 
+  color: rgb(221,92,45); 
+}
+.hidden-text { 
+  display: none; 
+}
+
+/* Footer */
+.main-footer{
+  width:100%;
+  background:#0a0a0a;
+  color:#ddd;
+  padding:80px 40px 30px;
+  border-top:5px solid rgb(221,92,45);
+}
+.footer-content{
+  max-width:1300px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:50px;
+}
+.footer-left h3{
+  color:rgb(221,92,45);
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+.footer-left p{
+  font-size:15px;
+  line-height:1.7;
+  max-width:350px;
+  opacity:0.9;
+}
+.footer-center h4,.footer-right h4{
+  color:rgb(221,92,45);
+  font-size:20px;
+  margin-bottom:20px;}
+.footer-center p{
+  margin:12px 0;
+  font-size:15px;
+}
+.footer-center i{
+  color:rgb(221,92,45);
+  margin-right:12px;
+  width:20px;
+}
+.social-icons { display: flex; gap: 22px; }
+.social-link {
+  width: 55px; height: 55px;
+  background: rgba(221,92,45,0.15);
+  border: 2px solid rgba(221,92,45,0.4);
+  border-radius: 50%;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  color: white; 
+  font-size: 26px;
+  transition: all 0.5s ease;
+  position: relative; 
+  overflow: hidden;
+}
+.social-link::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0; 
+  height: 0;
+  background: rgb(221,92,45);
+  border-radius: 50%;
+  transition: all 0.6s ease;
+  transform: translate(-50%,-50%);
+  z-index: 0;
+}
+.social-link:hover::before { 
+  width: 120px; 
+  height: 120px; 
+}
+.social-link:hover {
+  transform: translateY(-10px) scale(1.2);
+  border-color: rgb(221,92,45);
+  box-shadow: 0 15px 35px rgba(221,92,45,0.5);
+}
+.social-link i { 
+  position: relative; 
+  z-index: 2; 
+}
+.footer-bottom {
+  text-align: center;
+  margin-top: 60px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: #888;
+  font-size: 14px;
+}
+@media (max-width: 768px) {
+  .footer-content { 
+    flex-direction: 
+    column; text-align: 
+    center; 
+  }
+  .social-icons { 
+    justify-content: center; 
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav class="navbar">
+    <img src="./Images/logo.png" alt="Logo" class="logo">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html" class="active">History</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="queries.html">Queries</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="sitemap.html">Site Map</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- PAGE WRAPPER -->
+<div class="page-wrapper">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <h5>Seven Wonders</h5>
+    <ul>
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#greatwall">Great Wall of China</a></li>
+      <li><a href="#petra">Petra</a></li>
+      <li><a href="#redeemer">Christ the Redeemer</a></li>
+      <li><a href="#machu">Machu Picchu</a></li>
+      <li><a href="#chichen">Chichén Itzá</a</a></li>
+      <li><a href="#colosseum">The Colosseum</a></li>
+      <li><a href="#taj">Taj Mahal</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- INTRO -->
+    <section id="intro">
+      <h1>
+        New Seven Wonders of the World
+        <button class="plus-btn" onclick="toggleText('intro-text', this)">+</button>
+      </h1>
+
+      <p>
+        In 2000, a Swiss foundation launched a campaign to determine the New Seven Wonders.
+      </p>
+
+      <p id="intro-text" class="hidden-text">
+        In 2007, the New7Wonders Foundation launched a global poll to determine the New Seven Wonders of the World, as part of a modern effort to celebrate human cultural heritage. Unlike the ancient wonders, which were selected from a historical list, the New Seven Wonders were voted on by the public and represent a diverse range of cultural and architectural landmarks.
+
+Here are the New Seven Wonders of the World, as chosen by millions of people worldwide:
+
+Great Wall of China (China)
+
+Stretching over 13,000 miles (21,000 km), the Great Wall of China was built over several dynasties, primarily to protect China from invasions by northern tribes. Its iconic structure consists of walls, watchtowers, and fortresses, and it remains one of the most impressive feats of ancient engineering.
+
+Petra (Jordan)
+
+The ancient city of Petra, carved into rose-red sandstone cliffs, was the capital of the Nabataean Kingdom in the 4th century BCE. Known for its rock-cut architecture, Petra was an important trade hub and is now a UNESCO World Heritage site.
+
+Christ the Redeemer (Brazil)
+
+The massive Christ the Redeemer statue stands atop Mount Corcovado in Rio de Janeiro, Brazil. Completed in 1931, the statue is an iconic symbol of Christianity and one of the most recognized monuments in the world.
+
+Machu Picchu (Peru)
+
+Machu Picchu is a 15th-century Inca city located high in the Andes mountains in Peru. Believed to have been built by Inca emperor Pachacuti, it was abandoned by the 16th century and rediscovered in 1911. The site is renowned for its breathtaking views, terraces, and advanced engineering.
+
+Chichen Itza (Mexico)
+
+The ancient Mayan city of Chichen Itza, located in Mexico's Yucatán Peninsula, was a major political and economic center from the 7th to 10th century CE. The pyramid of El Castillo (Temple of Kukulcán) is the most famous structure and is aligned with the sun during the spring and autumn equinoxes.
+
+Roman Colosseum (Italy)
+
+The Colosseum in Rome is an ancient amphitheater that was used for gladiatorial combat, public spectacles, and animal hunts. Built between 70 CE and 80 CE, it could hold up to 50,000 spectators and remains one of the most iconic symbols of ancient Roman culture.
+
+Taj Mahal (India)
+
+The Taj Mahal, a white marble mausoleum in Agra, India, was built by Emperor Shah Jahan in memory of his wife Mumtaz Mahal. Completed in 1653, the Taj Mahal is renowned for its stunning architecture and is a symbol of eternal love.
+      </p>
+    </section>
+
+    <hr>
+
+    <!-- GREAT WALL -->
+    <section id="greatwall">
+      <h2>
+        Great Wall of China
+        <button class="plus-btn" onclick="toggleText('gw-text', this)">+</button>
+      </h2>
+
+      
+      <p>The Great Wall of China is one of the most remarkable architectural feats.</p>
+
+      <p id="gw-text" class="hidden-text"> 
+The Great Wall of China is not just a single structure, but a vast network of walls, fortifications, and watchtowers, built over several centuries by different Chinese dynasties. Here's a breakdown of its fascinating history:
+
+Early Beginnings
+
+7th Century BCE: The construction of individual defensive walls began in various Chinese states. These walls, like the Great Wall of Qi, were built to protect against invasions by northern tribes.
+
+221 BCE: Emperor Qin Shi Huang, who is known for unifying China, connected many of these earlier walls and built new sections to create the first national "Great Wall." This version was primarily built using rammed earth and wood as materials.
+
+Dynastic Expansions and Rebuilds
+
+Han Dynasty (206 BCE–220 CE): During the Han period, the Great Wall was expanded to its longest version, stretching far beyond the Qin era walls. The Han not only added to the existing structure but also extended it into areas of modern-day Xinjiang.
+
+Subsequent Dynasties: Various emperors of different dynasties continued to build, repair, and extend sections of the Wall. This allowed the structure to evolve as a formidable defense line against incursions from the north.
+
+Ming Dynasty (1368–1644) – The Golden Age of the Great Wall
+
+The Ming Dynasty saw the construction of the most famous and well-preserved sections of the Great Wall. These were built using stone and brick materials, making the Wall much stronger and more durable than earlier versions.
+
+The Ming expansion was largely a response to the Mongol invasions that had led to the fall of the Yuan Dynasty (the Mongol Empire). The Great Wall, during this time, became a sophisticated military defense system, complete with watchtowers, garrison posts, and fortified sections.
+
+The Ming Great Wall is the section most tourists visit today, as it features impressive architecture and views.
+
+Later Periods
+
+Qing Dynasty (1644–1912): The military importance of the Wall declined as the Qing Dynasty expanded China's borders further into Mongolia, leaving the Great Wall less significant as a military fortification. The wall fell into a state of neglect during this period, though some repairs were made after the Qing era.
+
+Modern Era
+
+Today, the Great Wall is not just a historic relic but a symbol of Chinese strength, perseverance, and identity. It is now a major UNESCO World Heritage Site and one of the most recognized landmarks in the world. The Great Wall of China attracts millions of visitors each year, who come to witness the grandeur and history of this awe-inspiring structure.
+      </p>
+    </section>
+
+    <hr>
+
+    <!-- PETRA -->
+    <section id="petra">
+      <h2>
+        Petra
+        <button class="plus-btn" onclick="toggleText('petra-text', this)">+</button>
+      </h2>
+
+      
+      <p>Carved into red sandstone cliffs, Petra was the capital of the Nabataeans.</p>
+
+      <p id="petra-text" class="hidden-text">
+      Petra, often called the "Rose-Red City" because of the color of its sandstone cliffs, is one of the most iconic and historic archaeological sites in the world. Located in southern Jordan, Petra was the capital of the Nabataean Kingdom in the 4th century BCE, and it flourished as a thriving trade center before eventually falling into decline. Here's an overview of its rich and fascinating history:
+
+Early History and the Nabataeans (6th Century BCE - 1st Century CE)
+
+The Nabataeans were an ancient Arab people who settled in the region now known as Petra, around the 6th century BCE. They established Petra as their capital due to its strategic location along the major trade routes that connected the Arabian Peninsula, Egypt, Syria, and Mesopotamia.
+
+Petra's location between Asia, Africa, and Europe made it a crucial trading hub, especially for spices, frankincense, myrrh, and other valuable goods. The Nabataeans thrived through trade, accumulating wealth that allowed them to construct impressive buildings, temples, and tombs carved directly into the cliffs of the surrounding mountains.
+
+The Nabataeans were skilled engineers, and they devised advanced techniques to collect and store water in the arid desert environment, enabling Petra to flourish despite its location in a dry region.
+
+Golden Age (1st Century BCE - 2nd Century CE)
+
+Petra reached its peak during the 1st century BCE and 1st century CE, becoming a vital political, economic, and cultural center of the ancient world.
+
+The city's architecture is perhaps its most iconic feature. The Nabataeans carved elaborate temples, tombs, and monuments into the rose-hued sandstone cliffs. The Khazneh (Treasury), Petra's most famous structure, was believed to be the tomb of a Nabataean king, but it has also been speculated to be a temple. The Monastery (Ad Deir), another monumental building, stands at an imposing 48 meters (157 feet) high and 50 meters (164 feet) wide.
+
+Petra's water systems were highly advanced for their time. The Nabataeans built cisterns, aqueducts, and channels to bring water from distant springs, enabling the city to thrive even during dry periods.
+
+Petra also featured a network of well-planned streets, public buildings, markets, and palaces. It was a cosmopolitan city, with influences from Egyptian, Greek, and Roman architecture.
+
+Roman Influence and Decline (2nd Century CE - 7th Century CE)
+
+In 106 CE, the Roman Empire annexed the Nabataean Kingdom, incorporating Petra into the Roman province of Arabia. Though Petra continued to be a significant city under Roman rule, its importance began to decline as the Romans established new trade routes and centers.
+
+By the 2nd century CE, the city's economic significance waned as trade routes shifted and the Roman Empire expanded further east. The Romans built new infrastructure in Petra, including the Roman-style theater, which is still visible today.
+
+Over time, Petra's population decreased, and the city was increasingly neglected due to factors like earthquakes, the changing of trade routes, and political instability in the region.
+
+The Islamic Period and the Middle Ages (7th Century CE - 12th Century CE)
+
+In the 7th century, Petra fell under Islamic rule, but by this time, the city had already been largely abandoned. The Byzantines had previously occupied the region, but Petra's significance as a trading center had long faded.
+
+During the Islamic Golden Age, Petra became less important, and it was mostly forgotten by the wider world. The area continued to be inhabited by local Bedouin tribes, but Petra itself remained largely hidden from the larger global community for centuries.
+
+Rediscovery in the Modern Era (19th Century)
+
+Petra was effectively forgotten by the outside world for nearly 1,000 years. Although it was known to local Bedouins, it wasn't until 1812 that Swiss explorer Johann Ludwig Burckhardt rediscovered the site for the Western world.
+
+Burckhardt was the first to draw attention to Petra’s impressive ruins, describing the site as "a city half as old as time." His discovery reignited interest in the ancient city and led to extensive excavations and research in the 19th and 20th centuries.
+
+Petra in the Modern World
+
+In 1985, Petra was designated a UNESCO World Heritage Site, cementing its place as one of the world’s most significant historical and cultural landmarks.
+
+In 2007, Petra was named one of the New Seven Wonders of the World, further increasing global awareness and tourism.
+
+Key Highlights of Petra's Architecture:
+
+The Treasury (Al-Khazneh): Petra's most iconic and elaborate structure, carved into the rock face. Its facade is 39 meters (128 feet) high and 25 meters (82 feet) wide. The ornate decorations are believed to represent a tomb for a Nabataean king.
+
+The Monastery (Ad Deir): A massive building located on a high plateau, accessible via a steep hike. The Monastery is similar to the Treasury but larger, with a facade that stands at 48 meters (157 feet) high and 50 meters (164 feet) wide.
+
+The Roman Theater: A theater built into the cliffs, capable of holding around 3,000 people. It dates back to the Roman period and shows the continued influence of Roman architecture in Petra.
+
+The Siq: A narrow, winding gorge that serves as the main entrance to Petra. It’s about 1.2 kilometers (0.75 miles) long and features dramatic rock formations and ancient carvings.
+
+Royal Tombs: Petra is home to many impressive tombs, including the Urn Tomb, the Silk Tomb, and the Corinthian Tomb, which are carved into the rock and are believed to house the remains of Nabataean royalty.
+
+Petra Today
+
+Today, Petra is a major tourist attraction, drawing visitors from all over the world who come to marvel at its stunning architecture, ancient history, and cultural significance. It continues to be a symbol of Jordan's rich heritage and the ingenuity of the Nabataean civilization.
+
+Conservation efforts are ongoing to preserve Petra’s unique archaeological treasures, as the site faces threats from environmental factors, including erosion and the impact of tourism.
+      </p>
+    </section>
+
+    <hr>
+
+    <!-- CHRIST THE REDEEMER -->
+    <section id="redeemer">
+      <h2>
+        Christ the Redeemer
+        <button class="plus-btn" onclick="toggleText('redeemer-text', this)">+</button>
+      </h2>
+
+      
+      <p>Standing 98 ft above Rio, the statue represents peace.</p>
+
+      <p id="redeemer-text" class="hidden-text">
+        Christ the Redeemer (Portuguese: Cristo Redentor) is one of the most recognizable statues in the world, standing tall atop the Corcovado Mountain in Rio de Janeiro, Brazil. It is not only a symbol of Christianity but also of Brazilian culture and identity. Here's a look at the history behind this iconic monument:
+Early Concepts and Planning
+
+
+Inspiration: The idea of erecting a monumental statue of Jesus Christ in Rio de Janeiro emerged in the early 20th century. The vision was to create a symbol of Christianity that could reflect both religious devotion and Brazil’s growing prominence on the global stage.
+
+
+Religious Motivations: The idea was initiated by Brazilian Catholic priest Pedro Maria Boss, who suggested a statue on the top of Mount Corcovado. He believed it would be a great religious landmark for Brazil and a way to symbolize the country’s strong Catholic identity.
+
+
+Initial Proposals: Several proposals for the statue were made during the 1920s, with a variety of designs being considered. One of the first ideas was to build a giant statue of Christ the King in Rio, inspired by the similar Christ statues in Europe. However, there were debates about how the design should be represented, and whether it should be modern or traditional.
+
+
+The Design and Construction (1920s - 1930s)
+
+
+The Chosen Design: The design that ultimately won the competition was created by Heitor da Silva Costa, a Brazilian engineer. The statue was conceptualized by Carlos Oswald, a painter and architect. The statue would feature Christ with open arms, symbolizing peace, welcome, and God’s love for humanity.
+
+
+Construction Begins: The construction of Christ the Redeemer began in 1926. The project was financed through a combination of donations from Brazilian Catholics and fundraisers organized by the Brazilian Catholic Church.
+
+
+Engineering and Design: The statue’s design was heavily influenced by the Art Deco style, which was popular at the time. Heitor da Silva Costa worked closely with French sculptor Paul Landowski, who helped in shaping the final figure. Landowski worked on the detailed modeling of Christ's face, and the figure's proportions were carefully calculated.
+
+
+Materials: The statue itself is made of reinforced concrete, while the outer layer is covered with soapstone, a material chosen for its durability and ease of cutting into precise shapes. Soapstone was also chosen for its ability to withstand the elements in Rio's humid, salty air.
+
+
+Challenges During Construction
+
+
+Difficult Terrain: Mount Corcovado stands at about 700 meters (2,300 feet) above sea level, making the construction project especially challenging. Workers had to haul large blocks of stone and materials up the steep slopes using mules and donkeys.
+
+
+Weather and Technical Issues: Construction was further complicated by unpredictable weather, frequent rain, and the remote location of the mountain. Despite these challenges, the construction team persevered, working tirelessly to complete the monumental statue.
+
+
+Completion and Inauguration (1931)
+
+
+Final Touches: After several years of intense labor, the statue was completed in October 1931. Standing at 30 meters (98 feet) tall, with arms that stretch 28 meters (92 feet) wide, Christ the Redeemer is one of the tallest statues of its kind in the world.
+
+
+Inauguration Ceremony: The official inauguration ceremony was held on October 12, 1931, on Nossa Senhora Aparecida Day, a national holiday in Brazil. Thousands of people attended the event, and the statue was revealed to the world as a symbol of faith, peace, and unity.
+
+
+Symbolism of Christ the Redeemer
+
+
+Religious Significance: Christ the Redeemer has become a symbol of Christian faith, representing the love and compassion of Jesus Christ. The statue’s open arms symbolize the welcoming embrace of Christ, inviting all people from different cultures and backgrounds.
+
+
+Cultural Icon of Brazil: Over time, the statue has become a national symbol of Brazil. It stands not only as a religious monument but also as a symbol of Rio de Janeiro and the broader Brazilian identity. Its striking location atop Corcovado Mountain provides a panoramic view of the city, including Sugarloaf Mountain, Copacabana Beach, and the Rio harbor.
+
+
+Connection to Rio: As Rio de Janeiro’s most famous landmark, Christ the Redeemer attracts millions of tourists from around the world. Visitors come to the mountain not only for the religious and cultural significance but also to enjoy the breathtaking views of one of the most beautiful cities in the world.
+
+
+Challenges and Restoration Efforts
+
+
+Weathering and Damage: Over the years, the statue has faced the natural elements, including rain, winds, and lightning strikes, which have caused some wear and tear. In 2003, the statue underwent extensive restoration, including the replacement of some of the stone tiles on the outer surface.
+
+
+Restoration Projects: In 2010, the statue was again restored, including repairs to the head and arms. This project was undertaken with sophisticated technology, including laser scanning to assess the statue's condition.
+
+
+Lightning Strikes: The statue is frequently struck by lightning due to its height and exposed location. In 2008, the statue’s right hand was struck by lightning, causing some damage, but repairs were carried out quickly, ensuring that the statue remained safe.
+
+
+Christ the Redeemer Today
+
+
+UNESCO World Heritage Site: In 2007, Christ the Redeemer was selected as one of the New Seven Wonders of the World due to its iconic status and global significance. This recognition helped further solidify its place in global culture.
+
+
+Tourism and Access: Christ the Redeemer is one of the most visited monuments in the world, attracting millions of visitors each year. The statue is accessible via a train ride up the mountain, with a scenic view of the city as visitors ascend.
+
+
+Ongoing Preservation: The statue remains a subject of preservation efforts, ensuring that it continues to stand as a beacon of hope and faith for future generations. The Christ the Redeemer Foundation oversees its maintenance, and it remains a symbol of pride for the Brazilian people.
+
+
+Key Facts About Christ the Redeemer:
+
+
+Height: 30 meters (98 feet) tall
+
+
+Arm Span: 28 meters (92 feet) wide
+
+
+Location: Corcovado Mountain, Rio de Janeiro, Brazil
+
+
+Material: Reinforced concrete, covered with soapstone
+
+
+Construction Time: 1926 - 1931
+
+
+Architect: Heitor da Silva Costa (engineer), Paul Landowski (sculptor)
+
+
+Inauguration: October 12, 1931
+
+
+Designation: New Seven Wonders of the World (2007)
+
+
+Conclusion
+Christ the Redeemer stands as an enduring symbol of faith, hope, and unity. Over its nearly 100-year history, it has become a global icon of both Christianity and Brazilian culture. Today, it continues to inspire millions of people from all walks of life who visit the site to marvel at the statue’s grandeur and its commanding view of Rio de Janeiro. Whether viewed as a religious symbol, a cultural landmark, or simply an awe-inspiring work of art, Christ the Redeemer remains a powerful testament to human creativity and devotion.
+      </p>
+    </section>
+
+    <hr>
+
+    <!-- MACHU PICCHU -->
+    <section id="machu">
+      <h2>
+        Machu Picchu
+        <button class="plus-btn" onclick="toggleText('machu-text', this)">+</button>
+      </h2>
+
+      
+      <p>High in the Andes, Machu Picchu is an engineering marvel.</p>
+
+      <p id="machu-text" class="hidden-text">
+      Machu Picchu, often referred to as the "Lost City of the Incas," is one of the most iconic and well-preserved archaeological sites in the world. Located in the Andes Mountains of southern Peru, it remains a symbol of the grandeur and mystery of the Inca civilization. Here's a deep dive into its history:
+
+Pre-Inca and Inca Civilization Origins
+
+
+Pre-Inca Roots: The area around Machu Picchu was likely inhabited long before the Inca Empire rose to power. Evidence of early settlements in the region dates back to at least the 14th century BCE, with archaeological findings showing that various pre-Incan cultures, such as the Wari and Tiwanaku, influenced the area.
+
+
+Rise of the Inca Empire: The Inca Empire, the largest empire in pre-Columbian America, emerged in the early 15th century under the rule of Pachacuti, the ninth ruler of the Inca Empire. Pachacuti is credited with transforming the Inca state into a vast empire that spanned from modern-day Colombia in the north to Chile in the south.
+
+
+Inca Influence in Machu Picchu: Although the exact purpose of Machu Picchu remains a subject of debate among scholars, it is widely believed to have been constructed by the Inca during the reign of Pachacuti in the mid-15th century, possibly around 1450 CE. It likely served as a royal estate, religious site, or even an astronomical observatory.
+
+
+
+Machu Picchu's Construction
+
+
+Engineering Marvel: The site is located 2,430 meters (7,970 feet) above sea level, perched atop a steep, forested ridge that overlooks the Urubamba River. The site showcases the advanced engineering skills of the Incas. The terraces, aqueducts, and temples all reflect the Incas' deep understanding of hydraulic engineering, landscaping, and construction techniques.
+
+
+Stones and Construction: The buildings at Machu Picchu are constructed from large blocks of stone, carefully shaped and fitted together without mortar, a technique known as ashlar masonry. The precision of this method has made the site incredibly resilient to earthquakes and other natural disasters.
+
+
+Key Structures: Some of the most important structures at Machu Picchu include:
+
+
+The Intihuatana Stone: A ceremonial stone believed to be an astronomical clock or sun dial, used by the Incas to mark important solstices.
+
+
+The Temple of the Sun: A religious structure that was likely used for ceremonies dedicated to the sun god, Inti.
+
+
+The Room of the Three Windows: A significant architectural feature offering stunning views of the surrounding mountains and valleys.
+
+
+The Sacred Plaza and Terraces: These areas served agricultural and religious purposes, with some terraces believed to be used for growing crops and others for religious rituals.
+
+
+
+
+
+Machu Picchu's Decline and Abandonment
+
+
+Inca Decline: The Inca Empire reached its peak in the early 16th century but soon began to collapse following the arrival of Spanish conquistadors in 1532. Led by Francisco Pizarro, the Spanish forces quickly overran the Inca Empire, toppling the last Inca emperor, Atahualpa, and taking control of much of the region.
+
+
+Machu Picchu's Abandonment: As part of the general collapse of the Inca Empire, Machu Picchu was likely abandoned by the Incas in the late 16th century. One theory is that the city was abandoned after the Spanish invasion, as the Incas may have wanted to keep it hidden from the Spanish forces. However, there is no concrete evidence to confirm this.
+
+
+Post-Inca Period: After the Spanish conquest, Machu Picchu was lost to the outside world and remained hidden from modern explorers for centuries. The high-altitude location, dense vegetation, and inaccessible terrain helped keep it well-preserved, away from both Spanish eyes and later European explorers.
+
+
+
+Rediscovery and Modern Exploration
+
+
+The Discovery by Hiram Bingham: The modern rediscovery of Machu Picchu occurred in 1911 when Hiram Bingham, an American historian and explorer, arrived in the area. Bingham was guided by local farmers who led him to the lost city, which had been virtually forgotten by the outside world. Bingham's excavations and photographs sparked international interest in the site.
+
+
+Bingham's Controversial Role: Although Bingham is often credited with the "discovery" of Machu Picchu, it's important to note that locals knew about the site long before Bingham’s expedition. Some argue that his exploration and removal of artifacts from Machu Picchu (including many now housed in Yale University) were controversial, and they remain a topic of debate between Peru and the United States.
+
+
+Further Exploration and Excavation: Since Bingham’s time, ongoing excavation and research at Machu Picchu have uncovered many more artifacts, structures, and clues about the Inca civilization. Archaeologists have continued to study the site, improving our understanding of its purpose, its architecture, and its cultural significance.
+
+
+
+Machu Picchu as a Cultural and Tourist Landmark
+
+
+UNESCO World Heritage Site: In 1983, Machu Picchu was designated a UNESCO World Heritage Site, recognizing its exceptional cultural and historical significance. The site’s designation has helped protect it from damage and has brought greater attention to the preservation of Inca heritage.
+
+
+Tourism: Today, Machu Picchu is one of the most visited archaeological sites in the world, attracting millions of visitors every year. Tourists from all over the globe make the trek to the site, many following the Inca Trail—an ancient route that leads to Machu Picchu through stunning mountain landscapes, lush forests, and Incan ruins.
+
+
+The Inca Trail: The Inca Trail is a popular trekking route that passes through various Incan archaeological sites and scenic landscapes before reaching Machu Picchu. It’s considered one of the world’s top hiking experiences.
+
+
+Peru's National Symbol: In Peru, Machu Picchu is regarded as a national treasure and a symbol of the Inca Empire's cultural and architectural legacy. It also serves as a representation of the Andean culture and the enduring connection to nature and spirituality.
+
+
+
+Theories about the Purpose of Machu Picchu
+While much about Machu Picchu remains speculative, several theories about its function have emerged:
+
+
+Royal Estate: Many scholars believe that Machu Picchu was a royal estate or palace for the Inca emperor Pachacuti. The city's sophisticated construction, extensive agricultural terraces, and temples suggest that it could have served as a retreat for the emperor and his court.
+
+
+Religious Center: Another theory is that Machu Picchu was a religious center dedicated to the worship of the sun god, Inti. The site's location—situated in the heart of the Andean mountains—could have been seen as a sacred site. The Intihuatana stone and the Temple of the Sun suggest astronomical and ceremonial functions tied to the cycles of the sun.
+
+
+Astronomical Observatory: Some researchers believe Machu Picchu was used as an astronomical observatory, with its layout designed to align with important celestial events like the summer solstice. The precise positioning of the site within the natural landscape may have served to mark solar events.
+
+
+
+Key Facts about Machu Picchu
+
+
+Location: Andes Mountains, Peru
+
+
+Altitude: 2,430 meters (7,970 feet) above sea level
+
+
+Constructed: Circa 1450 CE, during the reign of Inca emperor Pachacuti
+
+
+Main Features: Terraces, temples, palaces, Intihuatana stone, Temple of the Sun
+
+
+Inca Trail: A 4-day trek leading to the site
+
+
+UNESCO World Heritage Site: Since 1983
+
+
+Visitor Count: Over 1.5 million tourists annually
+
+
+
+Conclusion
+Machu Picchu remains a mystical and awe-inspiring place—not just because of its stunning architecture but also due to the many mysteries surrounding its purpose and history. Whether used as a royal estate, a religious center, or an astronomical observatory, the site is a testament to the ingenuity of the Inca civilization and their harmonious relationship with the natural world. Today, it continues to captivate visitors with its majesty, its rich history, and the unanswered questions that surround it.
+      </p>
+    </section>
+
+    <hr>
+
+    <!-- CHICHEN ITZA -->
+    <section id="chichen">
+      <h2>
+        Chichén Itzá
+        <button class="plus-btn" onclick="toggleText('chichen-text', this)">+</button>
+      </h2>
+
+     
+      <p>Chichén Itzá’s pyramid aligns beautifully with the equinox sun.</p>
+
+      <p id="chichen-text" class="hidden-text">
+        Chichen Itza is one of the most iconic and impressive archaeological sites of the ancient Mayan civilization. Located in the Yucatan Peninsula of Mexico, it was once one of the most important cities in the Mayan world. Today, it stands as a UNESCO World Heritage Site and is a symbol of Mayan cultural and architectural achievements.
+Here’s an in-depth look at the history of Chichen Itza:
+
+Early Beginnings of Chichen Itza
+
+
+Pre-Classical Period: The area around Chichen Itza was inhabited long before the famous city was built. Evidence of early settlement dates back to the Middle Preclassic period (around 1000 BCE), but the city itself began to rise to prominence during the Late Classic (around 600 CE).
+
+
+Founding: The founding of Chichen Itza is thought to have occurred around 600 CE. It grew rapidly over the centuries due to its strategic location near natural cenotes (sinkholes filled with water) that provided vital water sources in an otherwise dry region.
+
+
+The Itza People: The city’s name, Chichen Itza, roughly translates to "At the mouth of the well of Itza." The Itza were one of the groups that settled and ruled the city. This group of Mayans is believed to have come from northern Mexico or Central America and brought with them advanced knowledge in engineering, astronomy, and agriculture.
+
+
+
+Peak of Chichen Itza
+
+
+The Golden Age (750–900 CE): The city reached its peak in the Late Classic and Terminal Classic periods (around 750–900 CE), becoming the most powerful and influential city in the Mayan lowlands.
+
+
+Political and Economic Hub: Chichen Itza became an important political, economic, and religious center, influencing vast areas of the Mayan world. It was a nexus for trade routes, and its population grew rapidly during this time.
+
+
+Architectural Marvels: The city's most famous structures were built during this period, and they showcase the grandeur of Mayan architecture. Key structures from this time include:
+
+
+El Castillo (Temple of Kukulcán): This pyramid is perhaps the most famous structure at Chichen Itza and is dedicated to the Mayan serpent god, Kukulcán. The pyramid was designed with astronomical precision, and during the spring and autumn equinoxes, the play of light and shadow creates an illusion of a serpent slithering down the steps, symbolizing the descent of Kukulcán.
+
+
+The Great Ballcourt: One of the largest and best-preserved ballcourts in the Mayan world, the Great Ballcourt is where teams played the ritual ballgame. The game had deep religious and political significance, often symbolizing the struggle between life and death.
+
+
+The Temple of the Warriors: This temple complex contains hundreds of columns decorated with carvings of warriors, showcasing the military might and expansionist policies of the city.
+
+
+The Cenote Sagrado (Sacred Cenote): A natural well that was used for ritual sacrifices. Human offerings, particularly young women and men, were thrown into the cenote to honor the gods, particularly Chaac, the rain god.
+
+
+
+
+Astronomical and Mathematical Advancements: Chichen Itza is also known for its alignment with celestial bodies. The Mayans at Chichen Itza created highly accurate calendars based on astronomical observations, and their structures reflect a deep understanding of the cycles of the sun, moon, and stars. El Caracol, an observatory structure at the site, is believed to have been used to track the movements of Venus, the planet associated with the god Kukulcán.
+
+
+
+Decline of Chichen Itza
+
+
+Mysterious Decline (around 900 CE): Around the end of the 9th century, Chichen Itza experienced a sudden decline. There are several theories regarding this collapse:
+
+
+Internal Conflict: The city might have experienced political turmoil, including internal conflict among different factions.
+
+
+Environmental Factors: Some researchers suggest that climate change—especially droughts—may have played a role in the city’s decline, as the Mayans relied heavily on the cenotes for water.
+
+
+Warfare: It is believed that Chichen Itza may have been overthrown by rival cities, possibly the Kulkulkan-led forces from the Coba region, or other Mayan powers.
+
+
+
+
+Post-Decline: After its decline, Chichen Itza was largely abandoned, and other cities like Mayapan and Tulum rose to prominence. However, Chichen Itza’s importance never disappeared completely, and it remained a place of pilgrimage for the Maya, who continued to use it for religious purposes long after its political and economic downfall.
+
+
+
+Rediscovery and Modern Excavation
+
+
+Rediscovery in the 19th Century: After being abandoned for centuries, Chichen Itza remained hidden in the jungle until the 19th century, when explorers and antiquarians began to rediscover the site. Early reports of the ruins were published by travelers in the mid-1800s, but the site did not receive significant attention until the early 20th century.
+
+
+Restoration and Excavation: Teobert Maler, a German explorer, carried out some of the first major excavations in Chichen Itza during the late 19th century. Further restorations were conducted by Mexican archaeologists in the early 20th century, and the site was officially opened to the public in the 1950s. The restoration of the major structures, including El Castillo, The Temple of the Warriors, and The Ballcourt, has helped preserve Chichen Itza as a world heritage site.
+
+
+UNESCO World Heritage Site: In 1988, Chichen Itza was designated a UNESCO World Heritage Site due to its outstanding cultural significance, exceptional preservation, and importance in understanding Mayan civilization.
+
+
+
+Modern Day Chichen Itza
+
+
+Tourism and Preservation: Today, Chichen Itza is one of the most visited archaeological sites in Mexico and one of the New Seven Wonders of the World. Its iconic pyramid, El Castillo, is one of the most recognizable monuments from the ancient world. The site attracts millions of visitors annually, drawn by its stunning architecture, astronomical importance, and rich history.
+
+
+Cultural Significance: Chichen Itza remains a symbol of the Mayan civilization, showcasing their architectural brilliance, mathematical knowledge, and deep understanding of the universe. It also serves as a source of pride and identity for the Mayan people, especially for the modern Maya communities of Mexico.
+
+
+
+Key Facts about Chichen Itza
+
+
+Location: Yucatan Peninsula, Mexico
+
+
+Founded: Around 600 CE
+
+
+Peak: 750–900 CE (Late Classic period)
+
+
+Major Structures: El Castillo (Temple of Kukulcán), The Great Ballcourt, The Temple of the Warriors, The Sacred Cenote, El Caracol
+
+
+UNESCO World Heritage Site: Since 1988
+
+
+Significance: A cultural, political, and religious center of the Mayan civilization, known for its astronomical and architectural feats.
+
+
+Tourism: One of Mexico's top tourist destinations, with millions of visitors annually.
+
+
+
+Conclusion
+Chichen Itza stands as a testament to the sophistication of the Mayan civilization, offering insights into their astronomical, architectural, and ritualistic knowledge. Whether it was a political capital, a religious center, or a hub of commerce, Chichen Itza played a pivotal role in shaping the history and legacy of the ancient Maya. Today, it continues to inspire awe and curiosity among visitors from around the world, maintaining its place as one of the most significant archaeological sites of the ancient Americas.
+      </p>
+    </section>
+
+    <hr>
+
+    <!-- COLOSSEUM -->
+    <section id="colosseum">
+      <h2>
+        The Colosseum
+        <button class="plus-btn" onclick="toggleText('colosseum-text', this)">+</button>
+      </h2>
+
+      
+      <p>The Colosseum is Rome's grand ancient amphitheater.</p>
+
+      <p id="colosseum-text" class="hidden-text">
+        The Colosseum, also known as the Flavian Amphitheater, is one of the most recognizable landmarks of ancient Rome and a symbol of Roman engineering, architecture, and entertainment. Located in the center of Rome, Italy, the Colosseum has stood the test of time, surviving earthquakes, looting, and centuries of wear and tear. It continues to captivate millions of visitors each year with its history, grandeur, and legacy.
+Here’s a detailed look at the history of the Colosseum:
+
+Early History and Construction
+
+
+Emperor Nero’s Golden House: The area where the Colosseum stands was once part of the luxurious palace complex known as the Domus Aurea (Golden House), built by the Emperor Nero after the great fire of Rome in 64 CE. The land was later reclaimed and repurposed for public use by his successor, Emperor Vespasian of the Flavian Dynasty.
+
+
+Flavian Amphitheater: The construction of the Colosseum began in 70 CE under the reign of Emperor Vespasian. It was part of a larger plan to rebuild Rome following the excesses of Nero’s reign. The emperor sought to create a grand monument that would demonstrate the power and might of the Roman Empire while offering the people a space for entertainment.
+
+
+Completion: The Colosseum was completed in 80 CE by Emperor Titus, Vespasian’s son. Further modifications were made during the reign of Domitian (81–96 CE), Vespasian’s younger son, including the addition of the underground chambers and a retractable roof.
+
+
+
+Design and Architecture
+
+
+Size and Structure: The Colosseum is an elliptical structure, measuring 189 meters (615 feet) long, 156 meters (512 feet) wide, and 50 meters (164 feet) tall. It could hold an estimated 50,000 to 70,000 spectators at its peak, making it one of the largest and most impressive amphitheaters in the ancient world.
+
+
+Materials: The Colosseum was primarily constructed using concrete and stone, with travertine limestone used for the outer walls and tufa (a type of volcanic rock) for the inner core. The arches and columns were built with a combination of marble and brick, while the seating was arranged in a series of tiers to provide optimal viewing for the audience.
+
+
+Innovative Features:
+
+
+Hypogeum: Beneath the Colosseum was an elaborate underground system, known as the hypogeum, which included cages, tunnels, and trapdoors. This was where gladiators and wild animals were kept before battles and where elaborate stage effects were created for the games.
+
+
+Velarium: The Colosseum had a massive retractable awning, called the velarium, that provided shade to spectators, especially during hot summer days. It was made of sails and ropes, operated by sailors from the Roman navy.
+
+
+
+
+Entry and Seating: Spectators entered the Colosseum through 80 entrance doors. The seating was divided into different sections, with the emperor and high-ranking officials sitting closest to the arena. The general public, including women and slaves, sat in the uppermost tiers. The lower levels were arranged to reflect social hierarchy.
+
+
+
+Entertainment and Public Spectacles
+
+
+Gladiatorial Games: The Colosseum is most famous for its gladiatorial contests. These were brutal fights between trained warriors (gladiators) who fought to the death, often for the entertainment of the Roman public. Gladiators were typically slaves, prisoners of war, or criminals, though some volunteered to fight for fame and fortune.
+
+
+Types of Gladiators: There were various types of gladiators, each with different weapons and armor. Some used swords, while others fought with tridents, net shields, or spear-like weapons.
+
+
+Famous Gladiator Fights: Gladiatorial games were held to mark important events, such as the deaths of emperors, military victories, or public festivals.
+
+
+
+
+Beast Hunts: The Colosseum also hosted venationes, or wild animal hunts, in which exotic animals such as lions, tigers, elephants, and bears were pitted against one another or against gladiators. These spectacles were designed to demonstrate the empire’s control over nature and its power to capture and display wild beasts from distant lands.
+
+
+Mock Naval Battles: The Colosseum was occasionally flooded for mock naval battles (known as naumachiae), where ships and soldiers would reenact famous naval battles. This required an advanced system of water management, and the Colosseum’s floor was capable of being flooded using complex aqueducts.
+
+
+Execution of Prisoners: The Colosseum also served as a venue for the execution of prisoners or enemies of the state. These executions were often staged to be part of the public spectacles, with prisoners being killed in symbolic reenactments of famous battles or mythological stories.
+
+
+
+The Decline of the Colosseum
+
+
+End of Gladiatorial Games: Gladiatorial combat began to decline by the 5th century CE due to the rise of Christianity, which opposed the bloodshed. The last recorded gladiatorial games in the Colosseum were held in 435 CE during the reign of Emperor Honorius.
+
+
+Earthquakes and Looting: Over the centuries, the Colosseum suffered significant damage from earthquakes. The most destructive earthquakes occurred in 847 CE and 1349 CE, which caused parts of the structure to collapse, particularly the south side of the amphitheater. The ruins were further plundered for building materials, including marble and stone, which were used in the construction of other Roman buildings during the Renaissance.
+
+
+Christianity and the Colosseum: The Colosseum gradually lost its function as a venue for public entertainment. By the 6th century, much of the Colosseum had fallen into disuse, and it became associated with Christian martyrdom, though there is no conclusive evidence that Christians were actually martyred in the arena.
+
+
+
+The Colosseum in the Modern Era
+
+
+Renovation and Preservation: In the 18th and 19th centuries, the Colosseum became a symbol of Rome’s historical heritage. In the 1800s, the Pope declared the Colosseum a sacred site in honor of the Christian martyrs. Efforts to preserve the Colosseum began in the early 20th century, with major restoration projects being undertaken by Italian authorities to stabilize the structure and prevent further deterioration.
+
+
+Cultural Symbol: Today, the Colosseum stands as a symbol of ancient Rome’s grandeur and the power of the Roman Empire. It is considered one of the greatest architectural achievements of ancient history and continues to be one of the most famous landmarks in the world.
+
+
+Tourism: The Colosseum remains a major tourist attraction, drawing millions of visitors each year. It is one of the most visited monuments in the world, and it is also one of the most photographed landmarks in Rome.
+
+
+UNESCO World Heritage Site: In 1980, the Colosseum was designated a UNESCO World Heritage Site due to its historical significance and its role in preserving the heritage of ancient Roman culture.
+
+
+
+Key Facts about the Colosseum
+
+
+Location: Rome, Italy
+
+
+Construction Date: Began in 70 CE, completed in 80 CE
+
+
+Emperor: Built under the rule of Vespasian and completed by his son Titus
+
+
+Dimensions: 189 meters (615 feet) long, 156 meters (512 feet) wide, 50 meters (164 feet) tall
+
+
+Capacity: Estimated to hold 50,000 to 70,000 spectators
+
+
+Primary Uses: Gladiatorial games, public spectacles, mock naval battles, animal hunts, and executions
+
+
+Damage: Damaged by earthquakes in 847 CE and 1349 CE, plundered for building materials
+
+
+Modern Day: Major tourist attraction, symbol of ancient Rome, UNESCO World Heritage Site
+
+
+
+Conclusion
+The Colosseum is a symbol of the might and cultural achievements of the Roman Empire. It reflects the engineering prowess, architectural innovation, and the Romans' desire for public entertainment. Despite centuries of damage and neglect, the Colosseum continues to captivate people around the world, reminding us of the ancient spectacles that once took place within its massive walls. Today, it stands as a testament to Roman endurance, a powerful symbol of the past, and a cherished heritage site for the world.
+      </p>
+    </section>
+
+    <hr>
+
+    <!-- TAJ MAHAL -->
+    <section id="taj">
+      <h2>
+        Taj Mahal
+        <button class="plus-btn" onclick="toggleText('taj-text', this)">+</button>
+      </h2>
+
+      
+      <p>The Taj Mahal symbolizes eternal love</p>
+
+      <p id="taj-text" class="hidden-text">
+        The Taj Mahal's history began in 1631 when Mughal Emperor Shah Jahan commissioned it as a mausoleum for his beloved wife, Mumtaz Mahal, who died during childbirth. Construction on the white marble complex in Agra, India, took place between 1632 and 1653. It is considered a masterpiece of Mughal architecture, combining Indian, Persian, and Islamic styles, and stands as a testament to their love. 
+Construction and purpose
+Commissioned by: Mughal Emperor Shah Jahan in memory of his wife, Mumtaz Mahal, who passed away in 1631.
+Purpose: To serve as a tomb for Mumtaz Mahal and as an earthly representation of her heavenly abode.
+Construction period: The main mausoleum was completed by 1643, with the entire complex finished around 1653.
+Workforce: Over 20,000 artisans, laborers, and craftsmen contributed to the construction, with elephants used to transport materials. 
+Architectural features
+Style: A prime example of Indo-Islamic architecture, blending Indian, Persian, and Islamic styles.
+Material: Primarily constructed from white marble, with a red sandstone and brick base.
+Details: The structure is adorned with intricate carvings, calligraphy, and pietra dura, an inlay technique using semi-precious stones to create floral and geometric designs.
+Layout: It is a symmetrical complex set within 42 acres of gardens, reflecting Islamic traditions of paradise with its layout of four quadrants separated by water channels.
+Minarets: Features four minarets, a common element in Islamic architecture. 
+Later history
+Shah Jahan's death: After his son Aurangzeb overthrew him, Shah Jahan was placed under house arrest and could only view the Taj Mahal from his nearby prison.
+Burial: He was later buried alongside Mumtaz Mahal in the mausoleum, which slightly disrupted the intended symmetry.
+Legacy: The Taj Mahal is recognized as a UNESCO World Heritage Site and is considered one of the greatest architectural achievements in the world. 
+
+      </p>
+    </section>
+
+</div>
+
+<!-- NEW PREMIUM FOOTER -->
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <h3>Wonders of the World</h3>
+      <p>Discover the amazing wonders and share your experiences with us.</p>
+    </div>
+    <div class="footer-center">
+      <h4>Contact Us</h4>
+      <p><i class="fas fa-envelope"></i> info@wonders.com</p>
+      <p><i class="fas fa-phone-alt"></i> +92 300 1234567</p>
+      <p><i class="fas fa-globe-asia"></i> Earth, Our Planet</p>
+    </div>
+    <div class="footer-right">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="https://wa.me/923001234567" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Wonders of the World | All Rights Reserved</p>
+  </div>
+</footer>
+
+<script>
+function toggleText(id, btn) {
+  const text = document.getElementById(id);
+  if (text.style.display === "block") {
+    text.style.display = "none";
+    btn.textContent = "+";
+  } else {
+    text.style.display = "block";
+    btn.textContent = "−";
+  }
+}
+</script>
+
+</body>
+</html>

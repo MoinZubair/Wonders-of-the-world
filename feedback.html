@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback | Wonders of the World</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+html,body{
+  height:100%;
+  margin:0;
+  font-family:"Segoe UI",sans-serif;
+  color:#fff;
+  overflow-x:hidden;
+  background:#000;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-2;
+  background-size:cover;
+  background-position:center;
+  filter:brightness(0.7);
+  animation:slide 45s infinite ease-in-out;
+}
+@keyframes slide{
+  0%   {background-image:url('./Images/TajMahal 1.jpg');}
+  14%  {background-image:url('./Images/Colosseum 1.jpg');}
+  28%  {background-image:url('./Images/Christ the Redeemer  2.jpg');}
+  42%  {background-image:url('./Images/Machu Picchu 1.jpg');}
+  56%  {background-image:url('./Images/Petra 2.jpg');}
+  70%  {background-image:url('./Images/Great wall china 2.jpg');}
+  85%  {background-image:url('./Images/Chichén Itzá 1.jpg');}
+  100% {background-image:url('./Images/TajMahal 1.jpg');}
+}
+body::after{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(4px);
+}
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:110px;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  padding:15px 50px;
+  background:rgba(0,0,0,0.94);
+  backdrop-filter:blur(15px);
+  box-shadow:0 6px 35px rgba(0,0,0,0.9);
+}
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+}
+.navbar .logo{
+  height:200px;
+  width:auto;
+}
+.navbar ul{
+  list-style:none;
+  display:flex;
+  gap:35px;
+  margin:0;
+  padding:0;
+}
+.navbar ul li a{
+  text-decoration:none;
+  color:#f0f0f0;
+  font-weight:600;
+  font-size:18px;
+  transition:all .4s;
+}
+.navbar ul li a:hover,
+.navbar ul li a.active{
+  color:rgb(221,92,45);
+  text-shadow:0 0 18px rgb(221,92,45);
+}
+
+/* Hero */
+.hero{
+  margin-top:110px;
+  padding:100px 20px;
+  text-align:center;
+}
+.hero h1{
+  font-size:4rem;
+  color:rgb(221,92,45);
+  text-shadow:0 0 30px rgba(221,92,45,0.8);
+}
+.hero p{
+  font-size:1.5rem;
+  margin-top:15px;
+}
+.feedback-section{
+  max-width:720px;
+  margin:60px auto;
+  padding:40px 35px;
+  background:rgba(221,92,45,0.12);
+  border:4px solid rgb(221,92,45);
+  border-radius:25px;
+  box-shadow:0 0 80px rgba(221,92,45,0.5);
+  text-align:center;                
+}
+
+.feedback-section h2{
+  font-size:2.8rem;
+  margin-bottom:20px;
+  color:rgb(221,92,45);
+  text-shadow:0 0 20px rgba(221,92,45,0.7);
+}
+.stars{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  font-size:3.2rem;
+  margin:20px 0;
+  cursor:pointer;
+}
+.stars i{
+  color:#555;
+  transition:0.3s;
+}
+.stars i.active,.stars i:hover{
+  color:rgb(221,92,45);
+  text-shadow:0 0 15px rgb(221,92,45);
+}
+.feedback-form input,
+.feedback-form textarea{
+  width:100%;
+  max-width:500px;
+  margin:12px auto;
+  display:block;
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  background:rgba(255,255,255,0.15);
+  color:white;
+  font-size:1.1rem;
+  backdrop-filter:blur(10px);
+}
+.feedback-form input::placeholder,
+.feedback-form textarea::placeholder{
+  color:rgba(255,255,255,0.7);
+}
+.feedback-form button{
+  display:block;
+  margin:20px auto 0;
+  padding:14px 50px;
+  background:rgb(221,92,45);
+  color:white;
+  border:none;
+  border-radius:50px;
+  font-size:1.2rem;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.4s;
+}
+.feedback-form button:hover{
+  transform:translateY(-8px);
+  box-shadow:0 15px 35px rgba(221,92,45,0.7);
+}
+
+#success{
+  display:none;
+  margin-top:20px;
+  font-size:1.5rem;
+  color:rgb(221,92,45);
+}
+
+/*     footer     */
+.main-footer{
+  width:100%;
+  background:#0a0a0a;
+  color:#ddd;
+  padding:80px 40px 30px;
+  border-top:5px solid rgb(221,92,45);
+}
+.footer-content{
+  max-width:1300px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:50px;
+}
+.footer-left h3{
+  color:rgb(221,92,45);
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+.footer-left p{
+  font-size:15px;
+  line-height:1.7;
+  max-width:350px;
+  opacity:0.9;
+}
+.footer-center h4,.footer-right h4{
+  color:rgb(221,92,45);
+  font-size:20px;
+  margin-bottom:20px;}
+.footer-center p{
+  margin:12px 0;
+  font-size:15px;
+}
+.footer-center i{
+  color:rgb(221,92,45);
+  margin-right:12px;
+  width:20px;
+}
+.social-icons{
+  display:flex;
+  gap:22px;
+}
+.social-link{
+  width:55px;
+  height:55px;
+  background:rgba(221,92,45,0.15);
+  border:2px solid rgba(221,92,45,0.4);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:26px;
+  transition:all 0.5s;
+  position:relative;
+  overflow:hidden;
+}
+.social-link::before{
+  content:'';position:absolute;
+  top:50%;
+  left:50%;
+  width:0;
+  height:0;
+  background:rgb(221,92,45);
+  border-radius:50%;
+  transition:0.6s;
+  transform:translate(-50%,-50%);}
+.social-link:hover::before{
+  width:120px;
+  height:120px;
+}
+.social-link:hover{
+  transform:translateY(-10px) scale(1.2);
+  border-color:rgb(221,92,45);
+  box-shadow:0 15px 35px rgba(221,92,45,0.5);}
+.social-link i{position:relative;z-index:2;
+}
+.footer-bottom{text-align:center;
+  margin-top:60px;
+  padding-top:30px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  color:#888;font-size:14px;}
+
+/* Mobile */
+@media (max-width:768px){
+  .hero h1{font-size:3rem;}
+  .feedback-section{padding:30px 20px;max-width:90%;}
+  .stars{font-size:2.5rem;gap:8px;}
+  .emojis{font-size:3rem;gap:20px;}
+  .feedback-form input,
+  .feedback-form textarea{max-width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <nav class="navbar">
+    <img src="./Images/logo.png" class="logo" alt="Logo">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="feedback.html" class="active">Feedback</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="queries.html">Queries</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="sitemap.html">Site Map</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>We Value Your Feedback</h1>
+  <p>Your opinion helps us improve!</p>
+</section>
+
+<section class="feedback-section">
+  <h2>Tell Us How You Feel</h2>
+
+  <!-- Stars -->
+  <div class="stars" id="stars">
+    <i class="far fa-star" data-value="1"></i>
+    <i class="far fa-star" data-value="2"></i>
+    <i class="far fa-star" data-value="3"></i>
+    <i class="far fa-star" data-value="4"></i>
+    <i class="far fa-star" data-value="5"></i>
+  </div>
+
+
+  <form class="feedback-form" id="feedbackForm">
+    <input type="text" placeholder="Your Name" id="name">
+    <input type="email" placeholder="Your Email *" id="email" required>
+    <textarea rows="4" placeholder="Share your thoughts..." id="message" required></textarea>
+    <button type="submit">Submit Feedback</button>
+  </form>
+
+  <div id="success">
+    <i class="fas fa-heart" style="font-size:2rem;"></i><br>
+    Thank you! Your feedback means a lot!
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <h3>Wonders of the World</h3>
+      <p>Discover the amazing wonders and share your experiences with us.</p>
+    </div>
+    <div class="footer-center">
+      <h4>Contact Us</h4>
+      <p><i class="fas fa-envelope"></i> info@wonders.com</p>
+      <p><i class="fas fa-phone-alt"></i> +92 300 1234567</p>
+      <p><i class="fas fa-globe-asia"></i> Earth, Our Planet</p>
+    </div>
+    <div class="footer-right">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="https://wa.me/923001234567" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Wonders of the World | All Rights Reserved</p>
+  </div>
+</footer>
+
+<script>
+// Star Rating
+document.querySelectorAll('.stars i').forEach(star => {
+  star.addEventListener('click', () => {
+    const value = star.getAttribute('data-value');
+    document.querySelectorAll('.stars i').forEach((s, i) => {
+      if (i < value) {
+        s.classList.remove('far'); s.classList.add('fas', 'active');
+      } else {
+        s.classList.remove('fas', 'active'); s.classList.add('far');
+      }
+    });
+  });
+});
+
+// Emoji Selection
+document.querySelectorAll('.emoji').forEach(emoji => {
+  emoji.addEventListener('click', () => {
+    document.querySelectorAll('.emoji').forEach(e => e.classList.remove('selected'));
+    emoji.classList.add('selected');
+  });
+});
+
+// Form Submit
+document.getElementById('feedbackForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  this.style.display = 'none';
+  document.getElementById('success').style.display = 'block';
+});
+</script>
+
+</body>
+</html>
